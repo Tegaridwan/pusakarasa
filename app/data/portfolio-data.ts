@@ -137,7 +137,7 @@ export const portfolioData = {
       subtitle:
         "Tempel link share FigJam/Figma atau kode <iframe> Anda pada bagian empathize.researchBoard.figmaEmbedUrl di app/data/portfolio-data.ts",
       // TEMPEL LINK FIGJAM / FIGMA ANDA DI SINI AGAR TAMPIL INTERAKTIF SEPERTI CONTOH:
-      figmaEmbedUrl: "",
+      // figmaEmbedUrl: "https://www.figma.com/board/47mpVjuDHdbwX7Y0tcTzng/Kelompok-4?node-id=0-1&t=lBJwtSg9LYtn8jcL-1",
       // Opsional jika ingin memakai gambar statis:
       imageSrc: "",
     } as MediaSlotConfig,
@@ -223,6 +223,88 @@ export const portfolioData = {
             "Pemisahan informasi komposisi, masa simpan, berat, dan varian agar mudah dibaca.",
         },
       ] as PriorityItem[],
+    },
+  },
+
+  // ==========================================
+  // TAHAP 3: 3. IDEATE & 4. PROTOTYPE
+  // ==========================================
+  ideate: {
+    title: "3. Ideate",
+    subtitle:
+      "Tahap eksplorasi ide solusi, mulai dari brainstorming kasar hingga penyusunan alur pengguna, arsitektur informasi, dan sistem desain yang matang.",
+    items: [
+      {
+        id: "ideate-crazy8",
+        title: "Crazy 8's & Brainstorming",
+        placeholderHint: "Slot Gambar / Embed Figma — Crazy 8's & Brainstorming",
+        subtitle:
+          "Isi imageSrc (misal \"/images/crazy8.jpg\") atau tempel link Figma/FigJam pada figmaEmbedUrl di app/data/portfolio-data.ts",
+        imageSrc: "",
+        figmaEmbedUrl: "",
+        externalLink: "",
+      },
+      {
+        id: "ideate-lofi",
+        title: "Low-Fidelity Sketches",
+        placeholderHint: "Slot Gambar / Embed Figma — Low-Fidelity Sketches",
+        subtitle:
+          "Isi imageSrc (misal \"/images/low-fidelity.png\") atau tempel link wireframe Figma pada figmaEmbedUrl",
+        imageSrc: "",
+        figmaEmbedUrl: "",
+        externalLink: "",
+      },
+      {
+        id: "ideate-userflow",
+        title: "User Flow",
+        placeholderHint: "Slot Gambar / Embed FigJam — User Flow",
+        subtitle:
+          "Isi imageSrc (misal \"/images/user-flow.png\") atau tempel link diagram alur FigJam/Figma pada figmaEmbedUrl",
+        imageSrc: "",
+        figmaEmbedUrl: "",
+        externalLink: "",
+      },
+      {
+        id: "ideate-ia",
+        title: "Information Architecture",
+        placeholderHint: "Slot Gambar / Embed FigJam — Information Architecture",
+        subtitle:
+          "Isi imageSrc (misal \"/images/information-architecture.png\") atau tempel link FigJam/Figma pada figmaEmbedUrl",
+        imageSrc: "",
+        figmaEmbedUrl: "",
+        externalLink: "",
+      },
+      {
+        id: "ideate-uikit",
+        title: "UI Kit & Design System",
+        placeholderHint: "Slot Gambar / Embed Figma — UI Kit & Design System",
+        subtitle:
+          "Isi imageSrc (misal \"/images/ui-kit.png\") atau tempel link halaman UI Kit Figma Anda pada figmaEmbedUrl",
+        imageSrc: "",
+        figmaEmbedUrl: "",
+        externalLink: "",
+      },
+    ] as MediaSlotConfig[],
+  },
+
+  prototype: {
+    title: "4. Prototype",
+    subtitle:
+      "Saya membangun prototipe high-fidelity di Figma yang mencakup perjalanan pengguna utama: Homepage, Katalog Toko, Katalog & Filter Produk, Detail Produk (Komposisi, Masa Simpan, Berat, Varian), hingga Peta Lokasi Toko.",
+    embed: {
+      id: "prototype-figma",
+      title: "Interactive Prototype — PusakaRasa Web UI/UX",
+      placeholderHint: "Slot Interactive Prototype Figma",
+      subtitle:
+        "Buka mode Prototype di Figma -> Klik Share prototype -> Copy link (atau Get embed code), lalu tempel pada prototype.embed.figmaEmbedUrl di app/data/portfolio-data.ts",
+      // TEMPEL LINK PROTOTYPE FIGMA ANDA DI SINI:
+      figmaEmbedUrl: "",
+      imageSrc: "",
+    } as MediaSlotConfig,
+    fullScreenCta: {
+      label: "Buka di Figma (Full Screen)",
+      // Opsional: jika dikosongkan ("#"), otomatis menggunakan link dari prototype.embed.figmaEmbedUrl
+      href: "#",
     },
   },
 };

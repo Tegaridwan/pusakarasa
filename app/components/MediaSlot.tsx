@@ -11,7 +11,6 @@ export function resolveFigmaEmbedUrl(rawInput?: string): string | null {
   if (!rawInput || !rawInput.trim()) return null;
   let candidate = rawInput.trim();
 
-  // Jika pengguna menempelkan kode <iframe ... src="..."></iframe> langsung dari Figma
   if (candidate.startsWith("<iframe")) {
     const srcMatch = candidate.match(/src=["']([^"']+)["']/i);
     if (srcMatch?.[1]) {
@@ -19,7 +18,6 @@ export function resolveFigmaEmbedUrl(rawInput?: string): string | null {
     }
   }
 
-  // Jika sudah berupa URL embed resmi Figma
   if (
     candidate.includes("embed.figma.com/") ||
     candidate.includes("figma.com/embed")
@@ -27,7 +25,6 @@ export function resolveFigmaEmbedUrl(rawInput?: string): string | null {
     return candidate;
   }
 
-  // Konversi link Share Figma/FigJam biasa menjadi URL embed interaktif resmi `embed.figma.com`
   try {
     const parsed = new URL(candidate);
     if (
@@ -63,13 +60,48 @@ export function resolveFigmaEmbedUrl(rawInput?: string): string | null {
   return candidate;
 }
 
+/**
+ * Mengambil URL langsung ke halaman Figma (untuk tombol "Buka di Figma (Full Screen)")
+ * meskipun pengguna hanya mengisi `figmaEmbedUrl` atau kode `<iframe>`.
+ */
+export function resolveFigmaDirectUrl(
+  explicitHref?: string,
+  figmaEmbedInput?: string
+): string {
+  if (explicitHref && explicitHref.trim() && explicitHref.trim() !== "#") {
+    return explicitHref.trim();
+  }
+
+  const embedUrl = resolveFigmaEmbedUrl(figmaEmbedInput);
+  if (!embedUrl) return "#";
+
+  try {
+    const parsed = new URL(embedUrl);
+    if (parsed.hostname === "embed.figma.com") {
+      parsed.hostname = "www.figma.com";
+      parsed.searchParams.delete("embed-host");
+      return parsed.toString();
+    }
+    const wrappedUrl = parsed.searchParams.get("url");
+    if (wrappedUrl) {
+      return wrappedUrl;
+    }
+  } catch {
+    // Abaikan error parsing
+  }
+
+  return embedUrl;
+}
+
 interface MediaSlotProps {
   slot: MediaSlotConfig;
-  /** Kelas tinggi atau rasio kontainer, misal "h-[520px] sm:h-[580px]" atau "aspect-[16/9]" */
+  /** Kelas tinggi untuk iframe/placeholder, misal "h-[460px] sm:h-[540px]" */
   heightClassName?: string;
   /** Mode tampilan placeholder saat belum diisi */
   variant?: "figma-canvas" | "standard";
   tone?: "light" | "dark";
+  /** Cara menampilkan gambar jika diisi imageSrc: 'natural' menjaga rasio utuh tanpa terpotong */
+  imageFit?: "natural" | "cover";
 }
 
 export function MediaSlot({
@@ -77,10 +109,15 @@ export function MediaSlot({
   heightClassName = "h-[460px] sm:h-[540px] lg:h-[580px]",
   variant = "figma-canvas",
   tone = "light",
+  imageFit = "natural",
 }: MediaSlotProps) {
   const embedUrl = resolveFigmaEmbedUrl(slot.figmaEmbedUrl);
   const hasImage = Boolean(slot.imageSrc && slot.imageSrc.trim().length > 0);
   const isDark = tone === "dark";
+
+  // Jika menggunakan gambar dengan rasio natural, biarkan tinggi mengikuti proporsi asli gambar agar diagram/sketsa tidak terpotong
+  const containerSizeClass =
+    !embedUrl && hasImage && imageFit === "natural" ? "" : heightClassName;
 
   return (
     <div
@@ -90,7 +127,7 @@ export function MediaSlot({
           : "border-border-subtle bg-white shadow-xs"
       }`}
     >
-      <div className={`relative w-full ${heightClassName}`}>
+      <div className={`relative w-full ${containerSizeClass}`}>
         {embedUrl ? (
           <iframe
             src={embedUrl}
@@ -104,29 +141,31 @@ export function MediaSlot({
           <img
             src={slot.imageSrc}
             alt={slot.title}
-            className="h-full w-full object-cover object-top"
+            className={
+              imageFit === "natural"
+                ? "block h-auto w-full"
+                : "h-full w-full object-cover object-top"
+            }
           />
         ) : variant === "figma-canvas" ? (
-          /* Placeholder bergaya kanvas embed Figma/FigJam (otomatis terganti penuh saat figmaEmbedUrl diisi) */
           <div className="flex h-full w-full flex-col justify-between">
             <div
               className={`relative flex flex-1 flex-col items-center justify-center p-6 text-center ${
-                isDark ? "bg-brand-dark-card text-white/80" : "bg-[#fafafa] text-brand-dark"
+                isDark
+                  ? "bg-brand-dark-card text-white/85"
+                  : "bg-[#fafafa] text-brand-dark"
               }`}
-              style={
-                !isDark
-                  ? {
-                      backgroundImage:
-                        "radial-gradient(#d8d2ca 1.1px, transparent 1.1px)",
-                      backgroundSize: "18px 18px",
-                    }
-                  : undefined
-              }
+              style={{
+                backgroundImage: isDark
+                  ? "radial-gradient(rgba(255, 255, 255, 0.12) 1.1px, transparent 1.1px)"
+                  : "radial-gradient(#d8d2ca 1.1px, transparent 1.1px)",
+                backgroundSize: "18px 18px",
+              }}
             >
               {/* Indikator ikon Fullscreen di pojok kanan atas seperti embed asli Figma */}
               <div
                 aria-hidden="true"
-                className={` absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-md border ${
+                className={`absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-md border ${
                   isDark
                     ? "border-white/15 bg-brand-dark text-white/60"
                     : "border-border-subtle bg-white text-text-secondary"
@@ -204,7 +243,9 @@ export function MediaSlot({
                 </svg>
                 <span className="truncate">{slot.title}</span>
               </div>
-              <span className="shrink-0 opacity-75">Figma / FigJam Embed</span>
+              <span className="shrink-0 opacity-75">
+                Gambar / Figma Embed
+              </span>
             </div>
           </div>
         ) : (

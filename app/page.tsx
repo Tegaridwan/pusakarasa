@@ -3,6 +3,8 @@ import { HeroSection } from "./components/HeroSection";
 import { OverviewSection } from "./components/OverviewSection";
 import { EmpathizeSection } from "./components/EmpathizeSection";
 import { DefineSection } from "./components/DefineSection";
+import { IdeateSection } from "./components/IdeateSection";
+import { PrototypeSection } from "./components/PrototypeSection";
 
 export default function HomePage() {
   return (
@@ -13,6 +15,8 @@ export default function HomePage() {
         <OverviewSection />
         <EmpathizeSection />
         <DefineSection />
+        <IdeateSection />
+        <PrototypeSection />
       </main>
     </div>
   );
