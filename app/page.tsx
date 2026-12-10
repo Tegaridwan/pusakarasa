@@ -5,6 +5,8 @@ import { EmpathizeSection } from "./components/EmpathizeSection";
 import { DefineSection } from "./components/DefineSection";
 import { IdeateSection } from "./components/IdeateSection";
 import { PrototypeSection } from "./components/PrototypeSection";
+import { TestSection } from "./components/TestSection";
+import { CreatorAndFooter } from "./components/CreatorAndFooter";
 
 export default function HomePage() {
   return (
@@ -17,7 +19,9 @@ export default function HomePage() {
         <DefineSection />
         <IdeateSection />
         <PrototypeSection />
+        <TestSection />
       </main>
+      <CreatorAndFooter />
     </div>
   );
 }

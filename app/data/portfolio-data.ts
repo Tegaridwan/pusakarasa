@@ -44,6 +44,23 @@ export interface PriorityItem {
   description: string;
 }
 
+export interface TestTaskResult {
+  task: string;
+  status: string;
+  note: string;
+}
+
+export interface FeedbackQuestionItem {
+  question: string;
+  answer: string;
+}
+
+export interface SocialLinkItem {
+  platform: "linkedin" | "instagram" | "github";
+  label: string;
+  href: string;
+}
+
 export const portfolioData = {
   brand: {
     name: "PusakaRasa",
@@ -306,5 +323,141 @@ export const portfolioData = {
       // Opsional: jika dikosongkan ("#"), otomatis menggunakan link dari prototype.embed.figmaEmbedUrl
       href: "#",
     },
+  },
+
+  // ==========================================
+  // TAHAP 4: 5. TEST, CREATOR PROFILE & FOOTER
+  // ==========================================
+  test: {
+    title: "5. Test",
+    subtitle:
+      "Pengujian dilakukan untuk memvalidasi kemudahan eksplorasi katalog toko, penggunaan filter produk, serta kejelasan informasi detail oleh-oleh dan peta lokasi.",
+    exampleTaskLabel: "Contoh Task:",
+    exampleTaskQuote:
+      "“Anda ingin mencari oleh-oleh Brem khas Madiun dengan kisaran harga tertentu, memeriksa informasi komposisi, masa simpan, berat, dan variannya, lalu melihat alamat serta peta lokasi tokonya.”",
+
+    respondent: {
+      name: "Nama Responden",
+      profile: "Mahasiswa, 21 Tahun",
+      quote: "“Sering mencari referensi oleh-oleh daerah sebelum bepergian”",
+      // 2 Slot Foto Dokumentasi Pengujian (simpan di public/images/ lalu isi path-nya)
+      photos: [
+        {
+          id: "test-photo-1",
+          title: "Foto Dokumentasi 1",
+          placeholderHint: "Foto Dokumentasi 1",
+          subtitle: "Isi imageSrc di portfolio-data.ts",
+          imageSrc: "",
+        },
+        {
+          id: "test-photo-2",
+          title: "Foto Dokumentasi 2",
+          placeholderHint: "Foto Dokumentasi 2",
+          subtitle: "Isi imageSrc di portfolio-data.ts",
+          imageSrc: "",
+        },
+      ] as MediaSlotConfig[],
+    },
+
+    methodCard: {
+      title: "Metode Testing",
+      items: [
+        { label: "Metode", value: "Qualitative Usability Testing" },
+        { label: "Teknik", value: "Task-based testing + wawancara singkat" },
+        { label: "Jumlah Responden", value: "1–3 orang" },
+      ],
+    },
+
+    resultsTable: {
+      title: "Hasil Pengujian Task",
+      rows: [
+        {
+          task: "Membuka Homepage & Katalog Toko",
+          status: "Berhasil",
+          note: "Mudah dipahami",
+        },
+        {
+          task: "Menyaring Produk (Rasa, Jenis & Harga)",
+          status: "Berhasil",
+          note: "Filter jelas",
+        },
+        {
+          task: "Melihat Detail Komposisi & Masa Simpan",
+          status: "Berhasil",
+          note: "Informasi lengkap",
+        },
+        {
+          task: "Memilih Berat & Varian Produk",
+          status: "Berhasil",
+          note: "Sempat mencari dropdown",
+        },
+        {
+          task: "Melihat Alamat & Peta Lokasi Toko",
+          status: "Berhasil",
+          note: "Konsisten & lancar",
+        },
+      ] as TestTaskResult[],
+    },
+
+    feedbackCard: {
+      label: "Feedback Pengguna",
+      questions: [
+        {
+          question:
+            "Q1: (Skala 1-5) Seberapa mudah menemukan informasi toko dan produk oleh-oleh?",
+          answer:
+            "“Cukup mudah (4.5/5), pembagian katalog toko dan katalog produknya rapi sehingga informasi inti langsung terlihat.”",
+        },
+        {
+          question: "Q2: Bagian mana yang sempat membingungkan?",
+          answer:
+            "“Pada halaman detail produk, pilihan perpindahan kategori informasi (komposisi, masa simpan, berat, varian) perlu dibuat lebih menonjol.”",
+        },
+      ] as FeedbackQuestionItem[],
+    },
+
+    improvementCard: {
+      label: "Hasil & Perbaikan (Improvement)",
+      before:
+        "Pilihan kategori informasi pada halaman Detail Produk kurang terlihat kontras saat pertama kali dibuka.",
+      after:
+        "Memperjelas tampilan dropdown/pilihan informasi Detail Produk (Komposisi, Masa Simpan, Berat, dan Varian) serta tombol navigasi pada halaman Maps toko agar lebih cepat dikenali.",
+    },
+
+    conclusionCard: {
+      title: "Kesimpulan",
+      description:
+        "Prototipe katalog web “PusakaRasa” berhasil menjawab kebutuhan pencarian informasi oleh-oleh khas Madiun secara terstruktur dan mudah digunakan. Pengembangan berikutnya dapat difokuskan pada penambahan fitur ulasan pelanggan terverifikasi serta integrasi kontak langsung ke toko.",
+    },
+  },
+
+  creator: {
+    sectionTitle: "Creator Profile",
+    name: "Nama Lengkap Anda",
+    roleOrId: "NIM / UI/UX Designer",
+    // Simpan foto profil di public/images/ lalu isi misal "/images/profile.jpg"
+    avatarSrc: "",
+    socials: [
+      {
+        platform: "linkedin",
+        label: "LinkedIn",
+        href: "#",
+      },
+      {
+        platform: "instagram",
+        label: "Instagram",
+        href: "#",
+      },
+      {
+        platform: "github",
+        label: "GitHub",
+        href: "#",
+      },
+    ] as SocialLinkItem[],
+  },
+
+  footer: {
+    creditText: "Designed & Built for UI/UX Case Study Portfolio",
+    watermarkText: "PusakaRasa",
   },
 };
