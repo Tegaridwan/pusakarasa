@@ -1,12 +1,5 @@
 import type { MediaSlotConfig } from "../data/portfolio-data";
 
-/**
- * Mengubah berbagai format input Figma / FigJam menjadi URL resmi `embed.figma.com`
- * sehingga tampil interaktif lengkap dengan kontrol Zoom (+/-), Fullscreen, dan footer bar Figma:
- * - Kode HTML utuh `<iframe ... src="https://embed.figma.com/..." ...></iframe>`
- * - URL `https://embed.figma.com/...`
- * - Link Share standar `https://www.figma.com/board/...`, `/design/...`, `/proto/...`, `/file/...`
- */
 export function resolveFigmaEmbedUrl(rawInput?: string): string | null {
   if (!rawInput || !rawInput.trim()) return null;
   let candidate = rawInput.trim();
@@ -60,10 +53,6 @@ export function resolveFigmaEmbedUrl(rawInput?: string): string | null {
   return candidate;
 }
 
-/**
- * Mengambil URL langsung ke halaman Figma (untuk tombol "Buka di Figma (Full Screen)")
- * meskipun pengguna hanya mengisi `figmaEmbedUrl` atau kode `<iframe>`.
- */
 export function resolveFigmaDirectUrl(
   explicitHref?: string,
   figmaEmbedInput?: string
@@ -95,12 +84,9 @@ export function resolveFigmaDirectUrl(
 
 interface MediaSlotProps {
   slot: MediaSlotConfig;
-  /** Kelas tinggi untuk iframe/placeholder, misal "h-[460px] sm:h-[540px]" */
   heightClassName?: string;
-  /** Mode tampilan placeholder saat belum diisi */
   variant?: "figma-canvas" | "standard";
   tone?: "light" | "dark";
-  /** Cara menampilkan gambar jika diisi imageSrc: 'natural' menjaga rasio utuh tanpa terpotong */
   imageFit?: "natural" | "cover";
 }
 
@@ -115,16 +101,15 @@ export function MediaSlot({
   const hasImage = Boolean(slot.imageSrc && slot.imageSrc.trim().length > 0);
   const isDark = tone === "dark";
 
-  // Jika menggunakan gambar dengan rasio natural, biarkan tinggi mengikuti proporsi asli gambar agar diagram/sketsa tidak terpotong
   const containerSizeClass =
     !embedUrl && hasImage && imageFit === "natural" ? "" : heightClassName;
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border ${
+      className={`overflow-hidden rounded-2xl border transition-colors ${
         isDark
           ? "border-white/15 bg-brand-dark-card"
-          : "border-border-subtle bg-white shadow-xs"
+          : "border-border-subtle bg-surface-card shadow-xs"
       }`}
     >
       <div className={`relative w-full ${containerSizeClass}`}>
@@ -150,25 +135,24 @@ export function MediaSlot({
         ) : variant === "figma-canvas" ? (
           <div className="flex h-full w-full flex-col justify-between">
             <div
-              className={`relative flex flex-1 flex-col items-center justify-center p-6 text-center ${
+              className={`relative flex flex-1 flex-col items-center justify-center p-6 text-center transition-colors ${
                 isDark
                   ? "bg-brand-dark-card text-white/85"
-                  : "bg-[#fafafa] text-brand-dark"
+                  : "bg-[var(--canvas-bg)] text-text-primary"
               }`}
               style={{
                 backgroundImage: isDark
                   ? "radial-gradient(rgba(255, 255, 255, 0.12) 1.1px, transparent 1.1px)"
-                  : "radial-gradient(#d8d2ca 1.1px, transparent 1.1px)",
+                  : "radial-gradient(var(--canvas-dot) 1.1px, transparent 1.1px)",
                 backgroundSize: "18px 18px",
               }}
             >
-              {/* Indikator ikon Fullscreen di pojok kanan atas seperti embed asli Figma */}
               <div
                 aria-hidden="true"
                 className={`absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-md border ${
                   isDark
                     ? "border-white/15 bg-brand-dark text-white/60"
-                    : "border-border-subtle bg-white text-text-secondary"
+                    : "border-border-subtle bg-surface-card text-text-secondary"
                 }`}
               >
                 <svg
@@ -183,10 +167,10 @@ export function MediaSlot({
               </div>
 
               <div
-                className={`max-w-lg rounded-2xl border px-6 py-5 ${
+                className={`max-w-lg rounded-2xl border px-6 py-5 transition-colors ${
                   isDark
                     ? "border-white/15 bg-brand-dark"
-                    : "border-border-subtle bg-white"
+                    : "border-border-subtle bg-surface-card"
                 }`}
               >
                 <p className="text-base font-bold sm:text-lg">
@@ -203,13 +187,12 @@ export function MediaSlot({
                 )}
               </div>
 
-              {/* Indikator tombol Zoom +/- di pojok kanan bawah seperti embed asli Figma */}
               <div
                 aria-hidden="true"
                 className={`absolute right-4 bottom-4 flex flex-col overflow-hidden rounded-md border ${
                   isDark
                     ? "border-white/15 bg-brand-dark text-white/60"
-                    : "border-border-subtle bg-white text-text-secondary"
+                    : "border-border-subtle bg-surface-card text-text-secondary"
                 }`}
               >
                 <span className="flex h-7 w-7 items-center justify-center border-b border-inherit text-sm font-medium">
@@ -221,12 +204,11 @@ export function MediaSlot({
               </div>
             </div>
 
-            {/* Footer Bar ala Embed Figma / FigJam */}
             <div
-              className={`flex items-center justify-between border-t px-4 py-2.5 text-xs ${
+              className={`flex items-center justify-between border-t px-4 py-2.5 text-xs transition-colors ${
                 isDark
                   ? "border-white/10 bg-brand-dark text-white/70"
-                  : "border-border-subtle bg-white text-text-secondary"
+                  : "border-border-subtle bg-surface-card text-text-secondary"
               }`}
             >
               <div className="flex items-center gap-2 font-medium">
@@ -243,15 +225,15 @@ export function MediaSlot({
                 </svg>
                 <span className="truncate">{slot.title}</span>
               </div>
-              <span className="shrink-0 opacity-75">
-                Gambar / Figma Embed
-              </span>
+              <span className="shrink-0 opacity-75">Gambar / Figma Embed</span>
             </div>
           </div>
         ) : (
           <div
-            className={`flex h-full w-full flex-col items-center justify-center p-6 text-center ${
-              isDark ? "text-white/75" : "text-text-secondary"
+            className={`flex h-full w-full flex-col items-center justify-center p-6 text-center transition-colors ${
+              isDark
+                ? "text-white/75"
+                : "bg-surface-alt text-text-secondary"
             }`}
           >
             <p className="text-base font-semibold">

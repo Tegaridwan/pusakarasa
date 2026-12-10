@@ -1,4 +1,5 @@
 import { portfolioData, type SocialLinkItem } from "../data/portfolio-data";
+import { Reveal } from "./Reveal";
 
 function SocialIcon({ platform }: { platform: SocialLinkItem["platform"] }) {
   if (platform === "linkedin") {
@@ -61,70 +62,72 @@ export function CreatorAndFooter() {
   return (
     <>
       {/* Bagian Creator Profile */}
-      <section className="border-t border-border-subtle bg-surface-alt py-20 sm:py-24">
+      <section className="border-t border-border-subtle bg-surface-alt py-20 transition-colors sm:py-24">
         <div className="mx-auto max-w-5xl px-5 text-center sm:px-8">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-brand-dark sm:text-4xl">
-            {creator.sectionTitle}
-          </h2>
+          <Reveal>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
+              {creator.sectionTitle}
+            </h2>
 
-          <div className="mx-auto mt-10 max-w-sm rounded-3xl border border-border-subtle bg-white p-8">
-            <div className="mx-auto flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl border border-border-subtle bg-surface-alt text-text-secondary">
-              {hasAvatar ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={creator.avatarSrc}
-                  alt={creator.name}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex flex-col items-center justify-center p-2 text-center">
-                  <svg
-                    className="h-9 w-9 opacity-50"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                  >
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
-                  <span className="mt-1 text-[11px] font-medium opacity-75">
-                    Foto Profil
-                  </span>
-                </div>
-              )}
+            <div className="mx-auto mt-10 max-w-sm rounded-3xl border border-border-subtle bg-surface-card p-8 transition-colors">
+              <div className="mx-auto flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl border border-border-subtle bg-surface-alt text-text-secondary">
+                {hasAvatar ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={creator.avatarSrc}
+                    alt={creator.name}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center justify-center p-2 text-center">
+                    <svg
+                      className="h-9 w-9 opacity-50"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                    >
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span className="mt-1 text-[11px] font-medium opacity-75">
+                      Foto Profil
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <h3 className="mt-5 font-display text-xl font-bold text-text-primary">
+                {creator.name}
+              </h3>
+              <p className="mt-1 text-base text-text-secondary">
+                {creator.roleOrId}
+              </p>
+
+              <div className="mt-5 flex items-center justify-center gap-4">
+                {creator.socials.map((social) => {
+                  const isExternal = social.href.startsWith("http");
+                  return (
+                    <a
+                      key={social.platform}
+                      href={social.href}
+                      aria-label={social.label}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      className="rounded-lg p-2 text-text-secondary transition-colors hover:bg-surface-alt hover:text-text-primary"
+                    >
+                      <SocialIcon platform={social.platform} />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
-
-            <h3 className="mt-5 font-display text-xl font-bold text-brand-dark">
-              {creator.name}
-            </h3>
-            <p className="mt-1 text-base text-text-secondary">
-              {creator.roleOrId}
-            </p>
-
-            <div className="mt-5 flex items-center justify-center gap-4">
-              {creator.socials.map((social) => {
-                const isExternal = social.href.startsWith("http");
-                return (
-                  <a
-                    key={social.platform}
-                    href={social.href}
-                    aria-label={social.label}
-                    target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noopener noreferrer" : undefined}
-                    className="rounded-lg p-2 text-text-secondary transition-colors hover:bg-surface-alt hover:text-brand-dark"
-                  >
-                    <SocialIcon platform={social.platform} />
-                  </a>
-                );
-              })}
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Footer dengan Watermark Tipografi Besar */}
-      <footer className="overflow-hidden bg-brand-dark pt-12 text-center text-white">
+      <footer className="overflow-hidden border-t border-white/10 bg-brand-dark pt-12 text-center text-white transition-colors">
         <p className="px-5 text-sm text-white/65">{footer.creditText}</p>
 
         <div

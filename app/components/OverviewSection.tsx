@@ -1,4 +1,5 @@
 import { portfolioData, type DesignGoalItem } from "../data/portfolio-data";
+import { Reveal } from "./Reveal";
 
 function GoalIcon({ type }: { type: DesignGoalItem["icon"] }) {
   if (type === "catalog") {
@@ -51,11 +52,11 @@ export function OverviewSection() {
   const { overview } = portfolioData;
 
   return (
-    <section className="bg-background py-20 sm:py-24">
+    <section className="bg-background py-20 transition-colors sm:py-24">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
-        {/* Headline & Ringkasan */}
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-brand-dark sm:text-4xl lg:text-[42px]">
+        {/* Headline & Ringkasan (masuk lembut saat halaman pertama dibuka) */}
+        <div className="animate-open-4 mx-auto max-w-2xl text-center">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-[42px]">
             {overview.headlineStart}
             {overview.headlineMiddle}
             <span className="text-brand-accent">
@@ -68,13 +69,13 @@ export function OverviewSection() {
         </div>
 
         {/* 2 Kartu Info: Timeline & Tools */}
-        <div className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
+        <Reveal className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
           {overview.stats.map((stat) => (
             <div
               key={stat.label}
-              className="flex flex-col items-center justify-center rounded-2xl border border-border-subtle bg-surface-alt px-6 py-8 text-center"
+              className="flex flex-col items-center justify-center rounded-2xl border border-border-subtle bg-surface-alt px-6 py-8 text-center transition-colors"
             >
-              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-brand-accent/20 text-brand-dark">
+              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-brand-accent/20 text-text-primary dark:text-brand-accent">
                 {stat.icon === "clock" ? (
                   <svg
                     className="h-5 w-5"
@@ -103,61 +104,63 @@ export function OverviewSection() {
               <p className="text-sm font-medium text-text-secondary">
                 {stat.label}
               </p>
-              <p className="mt-1 text-xl font-bold text-brand-dark">
+              <p className="mt-1 text-xl font-bold text-text-primary">
                 {stat.value}
               </p>
             </div>
           ))}
-        </div>
+        </Reveal>
 
         {/* Blok Kenapa PusakaRasa? & Design Goals */}
-        <div className="mt-14 rounded-3xl bg-brand-dark p-8 text-white sm:p-12 lg:p-14">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Kiri: Kenapa PusakaRasa? */}
-            <div className="lg:col-span-6">
-              <h3 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                {overview.whyProject.headingPrefix}{" "}
-                <span className="text-brand-accent">
-                  {overview.whyProject.headingHighlight}
-                </span>
-              </h3>
+        <Reveal delayMs={80} className="mt-14">
+          <div className="rounded-3xl bg-brand-dark p-8 text-white transition-colors sm:p-12 lg:p-14 dark:border dark:border-border-subtle">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+              {/* Kiri: Kenapa PusakaRasa? */}
+              <div className="lg:col-span-6">
+                <h3 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                  {overview.whyProject.headingPrefix}{" "}
+                  <span className="text-brand-accent">
+                    {overview.whyProject.headingHighlight}
+                  </span>
+                </h3>
 
-              <div className="mt-6 space-y-5 text-base leading-relaxed text-white/85 sm:text-[17px]">
-                {overview.whyProject.paragraphs.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
+                <div className="mt-6 space-y-5 text-base leading-relaxed text-white/85 sm:text-[17px]">
+                  {overview.whyProject.paragraphs.map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
               </div>
-            </div>
 
-            {/* Kanan: Design Goals */}
-            <div className="lg:col-span-6">
-              <h3 className="font-display text-2xl font-bold text-white sm:text-[26px]">
-                Design Goals
-              </h3>
+              {/* Kanan: Design Goals */}
+              <div className="lg:col-span-6">
+                <h3 className="font-display text-2xl font-bold text-white sm:text-[26px]">
+                  Design Goals
+                </h3>
 
-              <div className="mt-6 space-y-4">
-                {overview.designGoals.map((goal) => (
-                  <div
-                    key={goal.id}
-                    className="flex items-start gap-4 rounded-2xl bg-brand-dark-card p-5"
-                  >
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-accent text-brand-dark">
-                      <GoalIcon type={goal.icon} />
+                <div className="mt-6 space-y-4">
+                  {overview.designGoals.map((goal) => (
+                    <div
+                      key={goal.id}
+                      className="flex items-start gap-4 rounded-2xl bg-brand-dark-card p-5 transition-colors"
+                    >
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-accent text-brand-on-accent">
+                        <GoalIcon type={goal.icon} />
+                      </div>
+                      <div>
+                        <h4 className="text-base font-bold text-white sm:text-lg">
+                          {goal.title}
+                        </h4>
+                        <p className="mt-1 text-sm leading-relaxed text-white/80 sm:text-[15px]">
+                          {goal.description}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="text-base font-bold text-white sm:text-lg">
-                        {goal.title}
-                      </h4>
-                      <p className="mt-1 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-                        {goal.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

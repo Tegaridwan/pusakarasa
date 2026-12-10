@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
+  --surface-card: #ffffff;
   --surface-alt: #f7f5f2;
+  --surface-grid: #fcfbf9;
+  --grid-line: rgba(61, 37, 22, 0.04);
+  --canvas-bg: #fafafa;
+  --canvas-dot: #d8d2ca;
   --brand-dark: #3d2516;
   --brand-dark-card: #4b2f1d;
   --brand-accent: #ffb703;
   --brand-accent-hover: #f0aa00;
+  --brand-on-accent: #3d2516;
   --text-primary: #3d2516;
   --text-secondary: #63564e;
+  --label-accent: #c48600;
   --border-subtle: #e8e2dc;
+  --conclusion-bg: #fffcf2;
+  --conclusion-border: #ebd594;
+  --status-ok-bg: #ecfdf3;
+  --status-ok-text: #166534;
+}
+
+html.dark {
+  --background: #17100b;
+  --surface-card: #241912;
+  --surface-alt: #1d140e;
+  --surface-grid: #19120d;
+  --grid-line: rgba(255, 238, 220, 0.038);
+  --canvas-bg: #1e150f;
+  --canvas-dot: rgba(255, 255, 255, 0.12);
+  --brand-dark: #281910;
+  --brand-dark-card: #362216;
+  --brand-accent: #ffb703;
+  --brand-accent-hover: #ffc42e;
+  --brand-on-accent: #2b190e;
+  --text-primary: #f6f0e8;
+  --text-secondary: #c4b5a8;
+  --label-accent: #ffb703;
+  --border-subtle: #38271c;
+  --conclusion-bg: #271d11;
+  --conclusion-border: #594218;
+  --status-ok-bg: rgba(34, 197, 94, 0.15);
+  --status-ok-text: #86efac;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface-card: var(--surface-card);
   --color-surface-alt: var(--surface-alt);
+  --color-surface-grid: var(--surface-grid);
   --color-brand-dark: var(--brand-dark);
   --color-brand-dark-card: var(--brand-dark-card);
   --color-brand-accent: var(--brand-accent);
   --color-brand-accent-hover: var(--brand-accent-hover);
+  --color-brand-on-accent: var(--brand-on-accent);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
+  --color-label-accent: var(--label-accent);
   --color-border-subtle: var(--border-subtle);
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), Georgia, serif;
@@ -36,8 +76,96 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.65;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .font-display {
   font-family: var(--font-display);
+}
+
+/* Latar belakang grid arsitektural halus yang otomatis menyesuaikan Light & Dark Mode */
+.bg-subtle-grid {
+  background-color: var(--surface-grid);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* =========================================================
+   Animasi Masuk Ringan (GPU transform + opacity, 60fps)
+   ========================================================= */
+@keyframes enterDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-nav-enter {
+  animation: enterDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-open-1 {
+  animation: enterUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.animate-open-2 {
+  animation: enterUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.animate-open-3 {
+  animation: enterUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.animate-open-4 {
+  animation: enterUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+
+/* Animasi reveal saat elemen masuk viewport */
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-nav-enter,
+  .animate-open-1,
+  .animate-open-2,
+  .animate-open-3,
+  .animate-open-4 {
+    animation: none !important;
+  }
+
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

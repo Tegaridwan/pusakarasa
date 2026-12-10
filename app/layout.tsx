@@ -20,12 +20,31 @@ export const metadata: Metadata = {
     "Portofolio Studi Kasus Desain UI/UX Katalog Oleh-Oleh Khas Madiun.",
 };
 
+// Script ringan sebelum render pertama untuk mencegah kilatan putih (FOUC) saat mode gelap aktif
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('pusakarasa-theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (stored === 'dark' || (!stored && prefersDark)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
+      suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${fraunces.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

@@ -1,5 +1,6 @@
 import { portfolioData } from "../data/portfolio-data";
 import { MediaSlot } from "./MediaSlot";
+import { Reveal } from "./Reveal";
 
 export function IdeateSection() {
   const { ideate } = portfolioData;
@@ -7,23 +8,18 @@ export function IdeateSection() {
   return (
     <section
       id="ideate"
-      className="scroll-mt-20 border-t border-border-subtle bg-[#fcfbf9] py-20 sm:py-24"
-      style={{
-        backgroundImage:
-          "linear-gradient(to right, rgba(61, 37, 22, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(61, 37, 22, 0.04) 1px, transparent 1px)",
-        backgroundSize: "36px 36px",
-      }}
+      className="bg-subtle-grid scroll-mt-20 border-t border-border-subtle py-20 transition-colors sm:py-24"
     >
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         {/* Judul & Pengantar 3. Ideate */}
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-brand-dark sm:text-4xl">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
             {ideate.title}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-text-secondary sm:text-lg">
             {ideate.subtitle}
           </p>
-        </div>
+        </Reveal>
 
         {/* 5 Kartu Visual: Crazy 8's, Low-Fi Sketches, User Flow, Information Architecture, UI Kit */}
         <div className="mt-12 space-y-8">
@@ -35,12 +31,12 @@ export function IdeateSection() {
             );
 
             return (
-              <div
+              <Reveal
                 key={item.id}
-                className="rounded-2xl border border-border-subtle bg-white p-6 sm:p-8"
+                className="rounded-2xl border border-border-subtle bg-surface-card p-6 transition-colors sm:p-8"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="text-xl font-bold text-brand-dark">
+                  <h3 className="text-xl font-bold text-text-primary">
                     {item.title}
                   </h3>
 
@@ -49,7 +45,7 @@ export function IdeateSection() {
                       href={item.externalLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#c48600] transition-colors hover:text-brand-dark"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-label-accent transition-colors hover:text-text-primary"
                     >
                       <span>Lihat di Figma</span>
                       <svg
@@ -73,7 +69,7 @@ export function IdeateSection() {
                     imageFit="natural"
                   />
                 </div>
-              </div>
+              </Reveal>
             );
           })}
         </div>
