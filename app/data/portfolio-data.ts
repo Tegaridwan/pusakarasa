@@ -64,6 +64,7 @@ export interface SocialLinkItem {
 export const portfolioData = {
   brand: {
     name: "PusakaRasa",
+    logoSrc: "/images/logo-pusakarasa.png",
   },
 
   navigation: [
@@ -78,7 +79,7 @@ export const portfolioData = {
     titlePrefix: "Pusaka",
     titleAccent: "Rasa",
     subtitle:
-      "Solusi katalog digital yang menghubungkan wisatawan dengan ragam oleh-oleh autentik khas Madiun secara praktis, jelas, dan informatif.",
+      "Solusi digital yang menghubungkan wisatawan dengan toko dan ragam oleh-oleh khas Madiun secara praktis, jelas, dan informatif.",
     primaryCta: {
       label: "Coba Prototype",
       href: "#prototype",
@@ -86,7 +87,7 @@ export const portfolioData = {
     secondaryCta: {
       label: "Kunjungi Projek",
       // Ganti "#" dengan link file Figma desain UI/UX Anda
-      href: "#",
+      href: "https://www.figma.com/design/KnQ8Z7jsTHwdJmQ7iNeevt/Kelompok-4?node-id=87-267&t=PzE9FVXcIIwGWj5d-1",
     },
   },
 
@@ -147,14 +148,14 @@ export const portfolioData = {
   empathize: {
     title: "1. Empathize",
     subtitle:
-      "Untuk memahami kebutuhan dan kendala pengguna saat mencari oleh-oleh khas Madiun, dilakukan wawancara kualitatif serta observasi terhadap wisatawan dan pembeli lokal.",
+      "Untuk memahami kebutuhan dan kendala pengguna saat mencari oleh-oleh khas Madiun, dilakukan wawancara kualitatif serta observasi terhadap wisatawan dan pembeli lokal: Kak Khaisya zahra a, Ibu Sundari dan Kak Gendis Cesa Faliha",
     researchBoard: {
       id: "empathize-figjam",
       title: "Papan Riset FigJam — User Persona, Affinity Diagram & HMW",
       subtitle:
         "Tempel link share FigJam/Figma atau kode <iframe> Anda pada bagian empathize.researchBoard.figmaEmbedUrl di app/data/portfolio-data.ts",
       // TEMPEL LINK FIGJAM / FIGMA ANDA DI SINI AGAR TAMPIL INTERAKTIF SEPERTI CONTOH:
-      // figmaEmbedUrl: "https://www.figma.com/board/47mpVjuDHdbwX7Y0tcTzng/Kelompok-4?node-id=0-1&t=lBJwtSg9LYtn8jcL-1",
+      figmaEmbedUrl: "https://www.figma.com/board/47mpVjuDHdbwX7Y0tcTzng/Kelompok-4?node-id=0-1&t=lBJwtSg9LYtn8jcL-1",
       // Opsional jika ingin memakai gambar statis:
       imageSrc: "",
     } as MediaSlotConfig,
@@ -170,11 +171,11 @@ export const portfolioData = {
         description:
           "Mengamati langsung cara pengguna mencari lokasi toko, harga, dan varian produk secara daring.",
       },
-      {
-        label: "Kuesioner Singkat",
-        description:
-          "Validasi kebutuhan informasi detail produk seperti varian rasa, berat, dan masa simpan.",
-      },
+      // {
+      //   label: "Kuesioner Singkat",
+      //   description:
+      //     "Validasi kebutuhan informasi detail produk seperti varian rasa, berat, dan masa simpan.",
+      // },
     ] as MethodologyItem[],
     insightsTitle: "Key Interview Insights",
     insights: [
@@ -204,40 +205,46 @@ export const portfolioData = {
   define: {
     title: "2. Define",
     subtitle:
-      "Berdasarkan hasil empati, permasalahan utama pengguna dirumuskan untuk menentukan arah solusi desain yang paling relevan.",
+      "Berdasarkan temuan observasi dari ketiga narasumber, permasalahan utama pengguna dirumuskan untuk menentukan fokus dan prioritas solusi desain.",
     problemStatement: {
       label: "PROBLEM STATEMENT",
       quote:
-        "“Wisatawan dan pembeli oleh-oleh khas Madiun membutuhkan katalog informasi yang mudah diakses dan terstruktur karena saat ini informasi daftar toko, kisaran harga, varian rasa, hingga masa simpan produk masih tersebar, sehingga menyulitkan mereka menentukan pilihan sebelum berkunjung ke toko.”",
+        "“Pembeli oleh-oleh khas Madiun kesulitan memperoleh informasi toko dan katalog produk yang akurat serta terkini di internet—mulai dari titik lokasi peta dan jam operasional yang sering tidak sesuai kenyataan hingga belum tersedianya daftar harga, komposisi, masa simpan, dan status stok—sehingga pengguna membuang waktu dan harus bekerja dua kali sebelum berbelanja.”",
     },
     howMightWe: {
       label: "HOW MIGHT WE (HMW)",
       items: [
-        "Bagaimana cara menyederhanakan tampilan katalog toko dan produk agar mudah dijelajahi oleh pengunjung baru?",
-        "Bagaimana cara menyajikan detail komposisi, masa simpan, berat kemasan, dan varian produk secara jelas dalam satu halaman?",
-        "Bagaimana cara membantu pembeli menyaring produk sesuai rasa, jenis, dan kisaran harga serta melihat peta lokasi toko dengan cepat?",
+        "Bagaimana membantu pengguna memastikan keakuratan lokasi dan jam operasional toko sebelum berangkat?",
+        "Bagaimana membantu pengguna mengetahui ketersediaan stok produk dengan cepat tanpa menunggu balasan admin?",
+        "Bagaimana membantu pengguna memahami harga, komposisi, dan masa simpan produk agar yakin dalam memilih?",
+        "Bagaimana memudahkan pengguna menemukan produk sesuai kebutuhan dan budget lewat tampilan katalog yang rapi dan jelas?",
       ],
     },
     priorities: {
       label: "PRIORITAS MASALAH",
       summary:
-        "Saya memprioritaskan fitur dengan dampak tertinggi bagi kebutuhan pencarian pembeli (High Impact) dengan struktur antarmuka web yang ringkas dan mudah dipahami.",
+        "Berdasarkan pemetaan Prioritization Idea (Impact vs Effort), prioritas utama difokuskan pada solusi berdampak tinggi dengan implementasi yang efisien (Dampak Tinggi, Low Effort).",
       subheading: "Top Priorities:",
       items: [
         {
-          title: "Katalog Toko & Integrasi Peta",
+          title: "Informasi Toko & Integrasi Google Maps",
           description:
-            "Menampilkan pilihan pusat oleh-oleh khas Madiun lengkap dengan alamat jelas dan petunjuk lokasi.",
+            "Menampilkan kontak, jam operasional, dan lokasi toko secara konsisten beserta tombol langsung “Buka di Google Maps”.",
         },
         {
-          title: "Filter Produk Multi-Kriteria",
+          title: "Harga & Badge Status Stok di Katalog",
           description:
-            "Penyaringan praktis berdasarkan rasa, jenis produk, dan kisaran harga.",
+            "Menampilkan harga langsung di daftar katalog serta badge stok (“Tersedia”, “Terbatas”, atau “Habis”) pada setiap kartu produk.",
         },
         {
-          title: "Informasi Detail Produk Terstruktur",
+          title: "Detail Komposisi & Masa Simpan Produk",
           description:
-            "Pemisahan informasi komposisi, masa simpan, berat, dan varian agar mudah dibaca.",
+            "Mencantumkan informasi bahan komposisi, variasi berat/kemasan, serta masa simpan (expired date) pada halaman detail produk.",
+        },
+        {
+          title: "Filter Kategori, Rasa & Rentang Harga",
+          description:
+            "Menyediakan penyaringan praktis berdasarkan kategori rasa (manis/asin), bentuk produk, dan kisaran harga sesuai budget.",
         },
       ] as PriorityItem[],
     },
@@ -258,7 +265,7 @@ export const portfolioData = {
         subtitle:
           "Isi imageSrc (misal \"/images/crazy8.jpg\") atau tempel link Figma/FigJam pada figmaEmbedUrl di app/data/portfolio-data.ts",
         imageSrc: "",
-        figmaEmbedUrl: "",
+        figmaEmbedUrl: "https://www.figma.com/design/KnQ8Z7jsTHwdJmQ7iNeevt/Kelompok-4?node-id=576-99&t=PzE9FVXcIIwGWj5d-1",
         externalLink: "",
       },
       {
@@ -268,7 +275,7 @@ export const portfolioData = {
         subtitle:
           "Isi imageSrc (misal \"/images/low-fidelity.png\") atau tempel link wireframe Figma pada figmaEmbedUrl",
         imageSrc: "",
-        figmaEmbedUrl: "",
+        figmaEmbedUrl: "https://www.figma.com/design/KnQ8Z7jsTHwdJmQ7iNeevt/Kelompok-4?node-id=83-150&t=PzE9FVXcIIwGWj5d-1",
         externalLink: "",
       },
       {
@@ -278,7 +285,7 @@ export const portfolioData = {
         subtitle:
           "Isi imageSrc (misal \"/images/user-flow.png\") atau tempel link diagram alur FigJam/Figma pada figmaEmbedUrl",
         imageSrc: "",
-        figmaEmbedUrl: "",
+        figmaEmbedUrl: "https://www.figma.com/board/DzAjlL9DjjbMC1N3jSt1Rr/Wireflow-Kelompok-4?node-id=42-586&t=4ZAL7MPZSgBhEwbT-1",
         externalLink: "",
       },
       {
@@ -288,7 +295,7 @@ export const portfolioData = {
         subtitle:
           "Isi imageSrc (misal \"/images/information-architecture.png\") atau tempel link FigJam/Figma pada figmaEmbedUrl",
         imageSrc: "",
-        figmaEmbedUrl: "",
+        figmaEmbedUrl: "https://www.figma.com/board/DzAjlL9DjjbMC1N3jSt1Rr/Wireflow-Kelompok-4?node-id=42-468&t=4ZAL7MPZSgBhEwbT-1",
         externalLink: "",
       },
       {
@@ -298,7 +305,7 @@ export const portfolioData = {
         subtitle:
           "Isi imageSrc (misal \"/images/ui-kit.png\") atau tempel link halaman UI Kit Figma Anda pada figmaEmbedUrl",
         imageSrc: "",
-        figmaEmbedUrl: "",
+        figmaEmbedUrl: "https://www.figma.com/design/KnQ8Z7jsTHwdJmQ7iNeevt/Kelompok-4?node-id=576-264&t=PzE9FVXcIIwGWj5d-1",
         externalLink: "",
       },
     ] as MediaSlotConfig[],
@@ -315,7 +322,7 @@ export const portfolioData = {
       subtitle:
         "Buka mode Prototype di Figma -> Klik Share prototype -> Copy link (atau Get embed code), lalu tempel pada prototype.embed.figmaEmbedUrl di app/data/portfolio-data.ts",
       // TEMPEL LINK PROTOTYPE FIGMA ANDA DI SINI:
-      figmaEmbedUrl: "",
+      figmaEmbedUrl: "https://www.figma.com/proto/KnQ8Z7jsTHwdJmQ7iNeevt/Kelompok-4?node-id=156-259&p=f&t=uRDO5SJTXlJAVeTZ-1&scaling=min-zoom&content-scaling=fixed&page-id=87%3A267&starting-point-node-id=156%3A259",
       imageSrc: "",
     } as MediaSlotConfig,
     fullScreenCta: {
@@ -433,25 +440,25 @@ export const portfolioData = {
 
   creator: {
     sectionTitle: "Creator Profile",
-    name: "Nama Lengkap Anda",
-    roleOrId: "NIM / UI/UX Designer",
-    // Simpan foto profil di public/images/ lalu isi misal "/images/profile.jpg"
-    avatarSrc: "",
+    name: "Tegar Ridwan Prayitno",
+    roleOrId: "254311021 / UI/UX Designer",
+    // Simpan foto profil di public/images/ lalu isi misal "/images/profil.png"
+    avatarSrc: "/images/profil.png",
     socials: [
       {
         platform: "linkedin",
         label: "LinkedIn",
-        href: "#",
+        href: "https://www.linkedin.com/in/tegar-ridwan-prayitno/",
       },
       {
         platform: "instagram",
         label: "Instagram",
-        href: "#",
+        href: "https://www.instagram.com/tegrrp",
       },
       {
         platform: "github",
         label: "GitHub",
-        href: "#",
+        href: "https://github.com/Tegaridwan",
       },
     ] as SocialLinkItem[],
   },

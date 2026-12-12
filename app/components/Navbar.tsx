@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { portfolioData } from "../data/portfolio-data";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -9,21 +10,16 @@ export function Navbar() {
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <a
           href="#"
-          className="inline-flex shrink-0 items-center gap-2.5 text-white focus:outline-none"
+          className="inline-flex shrink-0 items-center gap-3 text-white focus:outline-none"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-accent text-brand-on-accent">
-            <svg
-              className="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M12 3L21 12L12 21L3 12L12 3Z" />
-            </svg>
-          </span>
+          <Image
+            src={brand.logoSrc}
+            alt={`Logo ${brand.name}`}
+            width={40}
+            height={40}
+            className="h-9 w-9 rounded-full object-contain sm:h-10 sm:w-10"
+            priority
+          />
           <span className="font-display text-xl font-bold tracking-tight">
             {brand.name}
           </span>

@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: "PusakaRasa — Studi Kasus UI/UX",
   description:
     "Portofolio Studi Kasus Desain UI/UX Katalog Oleh-Oleh Khas Madiun.",
+  icons: {
+    icon: "/images/logo-pusakarasa.png",
+  },
 };
 
 // Script ringan sebelum render pertama untuk mencegah kilatan putih (FOUC) saat mode gelap aktif
