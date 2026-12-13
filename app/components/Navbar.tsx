@@ -25,14 +25,17 @@ export function Navbar() {
           </span>
         </a>
 
-        <div className="flex items-center gap-4 sm:gap-6">
-          <nav aria-label="Menu Utama" className="overflow-x-auto">
-            <ul className="flex items-center gap-4 sm:gap-7">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-6">
+          <nav
+            aria-label="Menu Utama"
+            className="min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            <ul className="flex items-center gap-3.5 sm:gap-7">
               {navigation.map((item) => (
-                <li key={item.href}>
+                <li key={item.href} className="shrink-0">
                   <a
                     href={item.href}
-                    className="text-sm font-medium text-white/80 transition-colors hover:text-brand-accent sm:text-base"
+                    className="whitespace-nowrap text-sm font-medium text-white/80 transition-colors hover:text-brand-accent sm:text-base"
                   >
                     {item.label}
                   </a>

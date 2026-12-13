@@ -1,5 +1,5 @@
 import { portfolioData } from "../data/portfolio-data";
-import { MediaSlot } from "./MediaSlot";
+import { MediaSlot, resolveFigmaDirectUrl } from "./MediaSlot";
 import { Reveal } from "./Reveal";
 
 export function IdeateSection() {
@@ -24,11 +24,11 @@ export function IdeateSection() {
         {/* 5 Kartu Visual: Crazy 8's, Low-Fi Sketches, User Flow, Information Architecture, UI Kit */}
         <div className="mt-12 space-y-8">
           {ideate.items.map((item) => {
-            const hasExternalLink = Boolean(
-              item.externalLink &&
-                item.externalLink.trim() &&
-                item.externalLink !== "#"
+            const figmaHref = resolveFigmaDirectUrl(
+              item.externalLink,
+              item.figmaEmbedUrl
             );
+            const hasFigmaLink = figmaHref.startsWith("http");
 
             return (
               <Reveal
@@ -40,14 +40,14 @@ export function IdeateSection() {
                     {item.title}
                   </h3>
 
-                  {hasExternalLink && (
+                  {hasFigmaLink && (
                     <a
-                      href={item.externalLink}
+                      href={figmaHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-label-accent transition-colors hover:text-text-primary"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-border-subtle bg-surface-alt px-4 py-2 text-xs font-semibold text-text-primary transition-colors hover:border-brand-accent hover:text-label-accent sm:text-sm"
                     >
-                      <span>Lihat di Figma</span>
+                      <span>Buka di Figma</span>
                       <svg
                         className="h-4 w-4"
                         viewBox="0 0 24 24"

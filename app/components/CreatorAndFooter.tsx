@@ -132,7 +132,7 @@ export function CreatorAndFooter() {
 
         <div
           aria-hidden="true"
-          className="mt-6 select-none font-display text-[16vw] leading-[0.82] font-bold tracking-tight text-white/[0.08]"
+          className="mt-6 w-full select-none font-display text-[12.5vw] leading-[0.84] font-bold tracking-tight text-white/[0.08]"
         >
           {footer.watermarkText}
         </div>

@@ -14,12 +14,51 @@ const fraunces = Fraunces({
   weight: ["600", "700"],
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "PusakaRasa — Studi Kasus UI/UX",
+  metadataBase: new URL(siteUrl),
+  title: "PusakaRasa — Studi Kasus UI/UX Katalog Oleh-Oleh Khas Madiun",
   description:
-    "Portofolio Studi Kasus Desain UI/UX Katalog Oleh-Oleh Khas Madiun.",
+    "Portofolio Studi Kasus Desain UI/UX PusakaRasa: katalog digital oleh-oleh khas Madiun yang dirancang dengan pendekatan Design Thinking (Empathize, Define, Ideate, Prototype, Test).",
+  authors: [{ name: "Tegar Ridwan Prayitno" }],
+  keywords: [
+    "PusakaRasa",
+    "UI/UX Case Study",
+    "Portofolio UI/UX",
+    "Design Thinking",
+    "Oleh-Oleh Khas Madiun",
+    "Figma",
+  ],
   icons: {
     icon: "/images/logo-pusakarasa.png",
+    apple: "/images/logo-pusakarasa.png",
+  },
+  openGraph: {
+    title: "PusakaRasa — Studi Kasus UI/UX",
+    description:
+      "Portofolio Studi Kasus Desain UI/UX Katalog Oleh-Oleh Khas Madiun menggunakan pendekatan Design Thinking.",
+    type: "website",
+    locale: "id_ID",
+    images: [
+      {
+        url: "/images/logo-pusakarasa.png",
+        width: 512,
+        height: 512,
+        alt: "Logo PusakaRasa",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "PusakaRasa — Studi Kasus UI/UX",
+    description:
+      "Portofolio Studi Kasus Desain UI/UX Katalog Oleh-Oleh Khas Madiun.",
+    images: ["/images/logo-pusakarasa.png"],
   },
 };
 
@@ -46,6 +85,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakartaSans.variable} ${fraunces.variable} h-full antialiased`}
     >
       <head>
+        <link rel="preconnect" href="https://embed.figma.com" />
+        <link rel="preconnect" href="https://www.figma.com" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-full flex flex-col">{children}</body>

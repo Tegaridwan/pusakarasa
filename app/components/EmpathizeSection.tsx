@@ -1,9 +1,14 @@
 import { portfolioData } from "../data/portfolio-data";
-import { MediaSlot } from "./MediaSlot";
+import { MediaSlot, resolveFigmaDirectUrl } from "./MediaSlot";
 import { Reveal } from "./Reveal";
 
 export function EmpathizeSection() {
   const { empathize } = portfolioData;
+  const figmaHref = resolveFigmaDirectUrl(
+    empathize.researchBoard.externalLink,
+    empathize.researchBoard.figmaEmbedUrl
+  );
+  const hasFigmaLink = figmaHref.startsWith("http");
 
   return (
     <section
@@ -21,13 +26,35 @@ export function EmpathizeSection() {
           </p>
         </Reveal>
 
-        {/* Slot Embed Interaktif FigJam / Figma */}
+        {/* Slot Embed Interaktif FigJam / Figma + Tombol Buka di Figma */}
         <Reveal delayMs={70} className="mt-10">
           <MediaSlot
             slot={empathize.researchBoard}
             heightClassName="h-[460px] sm:h-[540px] lg:h-[580px]"
             variant="figma-canvas"
           />
+
+          {hasFigmaLink && (
+            <div className="mt-4 flex justify-end">
+              <a
+                href={figmaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface-card px-4 py-2.5 text-sm font-semibold text-text-primary transition-colors hover:border-brand-accent hover:text-label-accent"
+              >
+                <span>Buka di Figma</span>
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </a>
+            </div>
+          )}
         </Reveal>
 
         {/* 2 Kartu: Metodologi Riset & Key Interview Insights */}
