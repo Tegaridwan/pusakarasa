@@ -34,10 +34,6 @@ export const metadata: Metadata = {
     "Oleh-Oleh Khas Madiun",
     "Figma",
   ],
-  icons: {
-    icon: "/images/logo-pusakarasa.png",
-    apple: "/images/logo-pusakarasa.png",
-  },
   openGraph: {
     title: "PusakaRasa — Studi Kasus UI/UX",
     description:
