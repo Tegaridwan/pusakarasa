@@ -30,28 +30,28 @@ export function TestSection() {
 
         {/* Grid Utama: Dokumentasi Responden (Kiri) + Metode & Tabel Hasil (Kanan) */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Kartu Dokumentasi & Profil Responden */}
-          <Reveal className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-6 transition-colors sm:p-7 lg:col-span-5">
-            <div className="grid grid-cols-2 gap-3">
+          {/* Kartu Dokumentasi & Profil Responden (2 foto tersusun atas-bawah) */}
+          <Reveal className="flex flex-col rounded-2xl border border-border-subtle bg-surface-card p-4 transition-colors sm:p-5 lg:col-span-5">
+            <div className="grid grid-cols-1 gap-3.5">
               {test.respondent.photos.map((photo) => (
                 <MediaSlot
                   key={photo.id}
                   slot={photo}
                   variant="standard"
                   imageFit="cover"
-                  heightClassName="aspect-[3/4]"
+                  heightClassName="aspect-[4/3]"
                 />
               ))}
             </div>
 
-            <div className="mt-6">
+            <div className="mt-5 px-1">
               <h3 className="text-lg font-bold text-text-primary">
                 {test.respondent.name}
               </h3>
               <p className="mt-0.5 text-sm text-text-secondary">
                 {test.respondent.profile}
               </p>
-              <p className="mt-2.5 text-base italic leading-relaxed text-text-secondary">
+              <p className="mt-2 text-base italic leading-relaxed text-text-secondary">
                 {test.respondent.quote}
               </p>
             </div>

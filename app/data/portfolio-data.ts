@@ -344,8 +344,8 @@ export const portfolioData = {
       "“Anda ingin mencari oleh-oleh Brem khas Madiun dengan kisaran harga tertentu, memeriksa informasi komposisi, masa simpan, berat, dan variannya, lalu melihat alamat serta peta lokasi tokonya.”",
 
     respondent: {
-      name: "Nama Responden",
-      profile: "Mahasiswa, 21 Tahun",
+      name: "Leo Rahmanata",
+      profile: "Mahasiswa, 20 Tahun",
       quote: "“Sering mencari referensi oleh-oleh daerah sebelum bepergian”",
       // 2 Slot Foto Dokumentasi Pengujian (simpan di public/images/ lalu isi path-nya)
       photos: [
@@ -354,14 +354,14 @@ export const portfolioData = {
           title: "Foto Dokumentasi 1",
           placeholderHint: "Foto Dokumentasi 1",
           subtitle: "Isi imageSrc di portfolio-data.ts",
-          imageSrc: "",
+          imageSrc: "/images/user1.jpg",
         },
         {
           id: "test-photo-2",
           title: "Foto Dokumentasi 2",
           placeholderHint: "Foto Dokumentasi 2",
           subtitle: "Isi imageSrc di portfolio-data.ts",
-          imageSrc: "",
+          imageSrc: "/images/user2.jpg",
         },
       ] as MediaSlotConfig[],
     },
